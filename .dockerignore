@@ -1,0 +1,22 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Git metadata & local logs (keep models/ INCLUDED for offline container boot!)
+.git/
+.gitignore
+.gitattributes
+*.log
+server.log
+.DS_Store
+
+# Local override env file & one-time download script (weights are already in models/)
+.env
+scripts/
+README.md
+*.zip

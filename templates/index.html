@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaTel Multi-Agent AI Assistant</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --rag: #22c55e;
+      --search: #f59e0b;
+      --writer: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    header h1 { font-size: 1.05rem; font-weight: 600; }
+    .meta { font-size: 0.8rem; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #1e3a5f;
+      color: var(--accent);
+      margin-left: 6px;
+    }
+    .samples {
+      padding: 10px 24px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .sample-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .sample-btn:hover { border-color: var(--accent); color: var(--accent); }
+    #chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .msg {
+      padding: 14px 16px;
+      border-radius: 12px;
+      line-height: 1.55;
+      font-size: 0.94rem;
+      max-width: 92%;
+      word-wrap: break-word;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--accent-dark);
+      color: #ffffff;
+    }
+    .msg.assistant {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 100%;
+    }
+    .answer-body { white-space: pre-wrap; }
+    .trace-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .pill.rag { background: rgba(34,197,94,0.18); color: var(--rag); }
+    .pill.search { background: rgba(245,158,11,0.18); color: var(--search); }
+    .pill.writer { background: rgba(168,85,247,0.18); color: var(--writer); }
+    .trace-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .trace-list li::before { content: "→ "; color: var(--accent); }
+    form {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 24px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .input-wrap {
+      display: flex;
+      gap: 10px;
+      max-width: 960px;
+      width: 100%;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--accent); }
+    button[type="submit"] {
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button[type="submit"]:disabled { opacity: 0.5; cursor: not-allowed; }
+    .error { color: #f87171; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>NovaTel Multi-Agent Assistant</h1>
+      <div class="meta">LangGraph Supervisor • 100% Local Offline Hugging Face Models</div>
+    </div>
+    <div class="meta">
+      Model: <span class="badge">{{ model_id }}</span>
+    </div>
+  </header>
+
+  <div class="samples">
+    <button class="sample-btn" data-q="What is NovaTel's international roaming policy for Zone A and Zone B?">Telecom RAG Query</button>
+    <button class="sample-btn" data-q="What are the latest 5G-Advanced telecom industry trends right now?">Live Web Search Query</button>
+    <button class="sample-btn" data-q="Compare NovaTel FiberMax 1000 pricing and router with the latest Wi-Fi 7 home router trends.">Combined RAG + Web Query</button>
+  </div>
+
+  <main id="chat">
+    <div class="msg assistant">
+      <div class="answer-body">Ask me about <strong>NovaTel</strong> plans, roaming policies, billing FAQs, troubleshooting—or combine them with live web search for up-to-date telecom trends.</div>
+    </div>
+  </main>
+
+  <form id="chat-form">
+    <div class="input-wrap">
+      <input id="prompt" type="text" placeholder="Ask a telecom or web research question..." autocomplete="off" required />
+      <button id="send-btn" type="submit">Send</button>
+    </div>
+  </form>
+
+  <script>
+    const chat = document.getElementById("chat");
+    const form = document.getElementById("chat-form");
+    const input = document.getElementById("prompt");
+    const sendBtn = document.getElementById("send-btn");
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function formatBasicMarkdown(text) {
+      let safe = escapeHtml(text);
+      safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
+      safe = safe.replace(/(https?:\/\/[^\s)]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#38bdf8">$1</a>');
+      return safe;
+    }
+
+    function addMessage(role, htmlContent) {
+      const div = document.createElement("div");
+      div.className = `msg ${role}`;
+      div.innerHTML = htmlContent;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+      return div;
+    }
+
+    async function sendQuery(text) {
+      addMessage("user", escapeHtml(text));
+      const loadingDiv = addMessage("assistant", '<span class="meta">Running LangGraph agents locally on CPU...</span>');
+      sendBtn.disabled = true;
+
+      try {
+        const res = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          loadingDiv.innerHTML = `<div class="error">Error: ${escapeHtml(data.error || "Request failed")}</div>`;
+          return;
+        }
+
+        const pills = (data.agents_used || [])
+          .map(a => `<span class="pill ${escapeHtml(a)}">${escapeHtml(a)}</span>`)
+          .join("");
+        const traceItems = (data.trace || [])
+          .map(step => `<li>${escapeHtml(step)}</li>`)
+          .join("");
+
+        loadingDiv.innerHTML = `
+          <div class="answer-body">${formatBasicMarkdown(data.answer || "")}</div>
+          <div class="trace-box">
+            <div class="pills">${pills}<span class="meta">Completed in ${data.elapsed_seconds}s</span></div>
+            <ul class="trace-list">${traceItems}</ul>
+          </div>
+        `;
+      } catch (err) {
+        loadingDiv.innerHTML = `<div class="error">Network error: ${escapeHtml(err.message)}</div>`;
+      } finally {
+        sendBtn.disabled = false;
+        chat.scrollTop = chat.scrollHeight;
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      sendQuery(text);
+    });
+
+    document.querySelectorAll(".sample-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!sendBtn.disabled) sendQuery(btn.dataset.q);
+      });
+    });
+  </script>
+</body>
+</html>

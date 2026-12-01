@@ -1,0 +1,21 @@
+NovaTel Telecom — Technical Troubleshooting Guide
+
+1. FiberMax Broadband — ONT Indicator Lights
+- Solid Green PON Light: Normal optical fiber connection.
+- Flashing Green PON Light: ONT is synchronizing with the local exchange; wait 3–5 minutes.
+- Solid or Flashing Red LOS (Loss of Signal) Light: Fiber cable is unplugged, bent, or damaged. Check that the green SC/APC fiber connector is seated firmly, then power-cycle the ONT for 60 seconds. If LOS stays red, contact 24/7 Priority Fiber Support for a technician dispatch.
+
+2. Wi-Fi Speed Drops or Mesh Disconnections
+- Place the NovaWiFi-6E primary router in an open central location away from microwaves and thick concrete walls.
+- Place the Wi-Fi extender halfway between the router and the dead zone (extender LED should glow solid blue; amber means it is too far from the main router).
+- Run a wired Ethernet speed test directly from the router to isolate Wi-Fi interference from line issues.
+
+3. Nova 5G eSIM Activation Issues
+- Ensure the phone is carrier-unlocked and connected to Wi-Fi before scanning the eSIM QR code from the NovaTel app.
+- Verify APN Settings if mobile data does not connect:
+  * APN Name: NovaTel 5G
+  * APN: internet.novatel.net
+  * MCC/MNC: Leave default; toggle Airplane Mode ON for 15 seconds, then OFF.
+
+4. Router Factory Reset
+- Press and hold the recessed RESET pinhole on the back of the NovaWiFi router for 10 seconds until all LEDs flash amber, then wait 3 minutes for reboot. Default Wi-Fi credentials are printed on the bottom label.

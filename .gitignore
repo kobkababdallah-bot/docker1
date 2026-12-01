@@ -1,1 +1,17 @@
+# Python virtual environments & caches
 .venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Local secrets / runtime overrides
+.env
+
+# Editor & OS files
+.DS_Store
+*.log
+
+# NOTE: models/ is intentionally NOT ignored — large weights are persisted via Git LFS.

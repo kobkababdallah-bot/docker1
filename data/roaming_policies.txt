@@ -1,0 +1,18 @@
+NovaTel Telecom — International Roaming Policy
+
+1. Zone A (Included Free on Nova 5G Unlimited & Family)
+- Covered Destinations: 42 countries including the US, Canada, UK, and all EU member states.
+- Allowance: Up to 15 GB of high-speed 5G/4G roaming data per billing cycle, plus unlimited calls and texts back home and within the visited country.
+- Fair-Usage Policy: At least 50% of total usage over any rolling 90-day period must occur on NovaTel's home network.
+
+2. Zone B (Travel Day Pass — 95+ Additional Countries)
+- Destinations: Japan, Australia, UAE, Singapore, Brazil, South Korea, Turkey, and 88+ others.
+- Price: $10/day (charged only on days you make a call, send an SMS, or use more than 1 MB of data).
+- Allowance: Uses your home plan's data bucket up to 5 GB high-speed per day, then 512 kbps unlimited.
+
+3. Nova 5G Lite Roaming
+- Does not include free Zone A roaming. Customers can opt into the $10/day Travel Day Pass or a 7-day 10 GB Roaming Pack for $35 via the NovaTel app.
+
+4. Exclusions & Bill Shock Protection
+- Maritime (cruise ships) and inflight satellite networks are NOT covered by Day Passes and are billed at $3/MB unless blocked.
+- Automatic Data Roaming Cap: Roaming data pauses automatically once extra charges reach $50 in a billing cycle unless the customer explicitly unlocks it via SMS.

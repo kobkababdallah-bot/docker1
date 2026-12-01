@@ -1,0 +1,33 @@
+NovaTel Telecom — Plans & Pricing Guide (2026)
+
+1. Home Fiber Broadband Plans
+- FiberMax 500:
+  * Speed: 500 Mbps symmetrical download/upload
+  * Monthly Price: $49/month (no annual contract)
+  * Data Allowance: Unlimited data with zero throttling
+  * Equipment: Free NovaWiFi-6 Router included ($0 rental fee)
+- FiberMax 1000:
+  * Speed: 1 Gbps symmetrical download/upload
+  * Monthly Price: $79/month (24-month price lock guarantee)
+  * Data Allowance: Unlimited data
+  * Equipment: Free NovaWiFi-6E Tri-Band Mesh Router + 1 Wi-Fi extender included
+  * Extras: Free professional installation and 24/7 priority fiber support
+
+2. Mobile 5G Plans
+- Nova 5G Lite:
+  * Price: $29/month
+  * Data: 20 GB high-speed 5G data, then unlimited at 1 Mbps
+  * Hotspot: 5 GB included
+  * Calls & SMS: Unlimited nationwide
+- Nova 5G Unlimited:
+  * Price: $55/month
+  * Data: Truly unlimited 5G Ultra-Wideband data
+  * Hotspot: 30 GB high-speed mobile hotspot
+  * Perks: Free instant eSIM activation, scam-call shield, and included EU/UK/North America roaming
+- Nova 5G Family (4 Lines):
+  * Price: $140/month total ($35/line)
+  * Includes all Nova 5G Unlimited features on every line plus shared parental controls
+
+3. Business Solutions
+- CloudVoice Business VoIP: $18/seat/month (auto-attendant, call recording, CRM sync)
+- FleetConnect IoT SIM: $4/SIM/month (pooled 500 MB per device, 99.95% uptime SLA)

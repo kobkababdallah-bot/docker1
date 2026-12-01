@@ -1,1 +1,22 @@
-flask
+# Core web server
+flask>=3.0.0
+gunicorn>=22.0.0
+python-dotenv>=1.0.1
+
+# LangGraph & LangChain
+langgraph>=0.2.60
+langchain-core>=0.3.28
+langchain-huggingface>=0.1.2
+langchain-community>=0.3.13
+langchain-text-splitters>=0.3.4
+
+# Local Hugging Face inference & embeddings (install CPU torch first)
+transformers>=4.46.0
+accelerate>=1.1.0
+sentence-transformers>=3.3.0
+safetensors>=0.4.5
+
+# Local RAG & keyless web search
+faiss-cpu>=1.9.0
+pypdf>=5.1.0
+ddgs>=9.0.0
